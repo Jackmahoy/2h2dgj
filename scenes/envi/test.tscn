@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dj4vjy7p3wawc"]
+
+[ext_resource type="Script" uid="uid://bbmlhglcjdum1" path="res://scripts/envi.gd" id="1_i67tw"]
+
+[node name="Test" type="TileMapLayer" unique_id=1723591415]
+script = ExtResource("1_i67tw")

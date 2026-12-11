@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://d2pthuwjdlpb3"]
+
+[ext_resource type="Script" uid="uid://dn0lltxhwq8yi" path="res://scripts/player.gd" id="1_7biu0"]
+[ext_resource type="Texture2D" uid="uid://g4xwsskpgphx" path="res://icon.svg" id="2_00tan"]
+
+[node name="Gameplay" type="Node2D" unique_id=161445912]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=30874675]
+script = ExtResource("1_7biu0")
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=486211703]
+position_smoothing_enabled = true
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=1554460346]
+texture = ExtResource("2_00tan")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=212858203]
+position = Vector2(334, -40)
+texture = ExtResource("2_00tan")
