@@ -1,19 +1,84 @@
 [gd_scene format=3 uid="uid://d2pthuwjdlpb3"]
 
 [ext_resource type="Script" uid="uid://dn0lltxhwq8yi" path="res://scripts/player.gd" id="1_7biu0"]
-[ext_resource type="Texture2D" uid="uid://g4xwsskpgphx" path="res://icon.svg" id="2_00tan"]
+[ext_resource type="Texture2D" uid="uid://coskfmoik2i8s" path="res://resources/player/spooder.png" id="2_ct7aa"]
+[ext_resource type="Texture2D" uid="uid://d0f6extq4jxea" path="res://resources/player/spooderdash.png" id="2_ocj2s"]
+[ext_resource type="Texture2D" uid="uid://biqfgx1fnovpk" path="res://resources/player/spooderdash2.png" id="3_din8e"]
+[ext_resource type="Texture2D" uid="uid://c474cffc3wigl" path="res://resources/player/spooder2.png" id="3_ocj2s"]
+[ext_resource type="Texture2D" uid="uid://djb5qr6dk4o7x" path="res://resources/cat/cat1.png" id="6_4bh5q"]
+[ext_resource type="Texture2D" uid="uid://1gujlkm5xrmr" path="res://resources/cat/cat2.png" id="7_e124b"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_00tan"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ocj2s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_din8e")
+}],
+"loop": 1,
+"name": &"spooderdash",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ct7aa")
+}],
+"loop": 1,
+"name": &"spooderstand",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ct7aa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ocj2s")
+}],
+"loop": 1,
+"name": &"spooderwalk",
+"speed": 15.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_101mb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_4bh5q")
+}],
+"loop": 1,
+"name": &"stand",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_4bh5q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_e124b")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
 
 [node name="Gameplay" type="Node2D" unique_id=161445912]
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=30874675]
 script = ExtResource("1_7biu0")
+dir = Vector2(1, 0)
 
 [node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=486211703]
+zoom = Vector2(0.5, 0.5)
 position_smoothing_enabled = true
 
-[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=1554460346]
-texture = ExtResource("2_00tan")
+[node name="Body" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=2124344995]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_00tan")
+animation = &"spooderdash"
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=212858203]
-position = Vector2(334, -40)
-texture = ExtResource("2_00tan")
+[node name="cat" type="AnimatedSprite2D" parent="." unique_id=1759201743]
+position = Vector2(202, -103)
+sprite_frames = SubResource("SpriteFrames_101mb")
+animation = &"walk"
